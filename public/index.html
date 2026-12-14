@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html class="h-full bg-background text-on-background" lang="es">
+<head>
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<title>Julio Préstamos - Portal Web Administrativo</title>
+
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="shortcut icon" href="icons/favicon.ico" />
+<link rel="stylesheet" href="css/material-symbols.css" />
+
+<script src="js/tailwind.js"></script>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+"colors": {
+"background": "var(--bg-color)",
+"surface": "var(--surface-color)",
+"surface-container-lowest": "var(--surface-container-lowest)",
+"surface-container-low": "var(--surface-container-low)",
+"surface-container": "var(--surface-container)",
+"surface-container-high": "var(--surface-container-high)",
+"on-background": "var(--text-primary)",
+"on-surface": "var(--text-primary)",
+"on-surface-variant": "var(--text-muted)",
+"outline": "var(--border-color)",
+"primary": "var(--primary-color)",
+"primary-container": "var(--primary-container)"
+}
+}
+}
+};
+</script>
+<style>
+:root {
+  --bg-color: #f8fafc;
+  --surface-color: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --surface-container-high: #e2e8f0;
+  --surface-container-highest: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --primary-color: #059669;
+  --primary-container: #004328;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-color: #0b0f12;
+    --surface-color: #111823;
+    --surface-container-lowest: #141d2b;
+    --surface-container-low: #182333;
+    --surface-container: #1d2a3c;
+    --surface-container-high: #233347;
+    --surface-container-highest: #293c53;
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --primary-color: #10b981;
+    --primary-container: #004328;
+  }
+}
+
+.dark {
+  --bg-color: #0b0f12;
+  --surface-color: #111823;
+  --surface-container-lowest: #141d2b;
+  --surface-container-low: #182333;
+  --surface-container: #1d2a3c;
+  --surface-container-high: #233347;
+  --surface-container-highest: #293c53;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --primary-color: #10b981;
+  --primary-container: #004328;
+}
+
+.light {
+  --bg-color: #f8fafc;
+  --surface-color: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --surface-container-high: #e2e8f0;
+  --surface-container-highest: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --primary-color: #059669;
+  --primary-container: #004328;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+</style>
+</head>
+<body class="h-full bg-background text-on-background selection:bg-primary/30">
+
+<div id="screen-login" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-background relative overflow-hidden">
+  <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-surface-container-lowest border border-outline/40 rounded-3xl shadow-2xl overflow-hidden">
+    <div class="lg:col-span-5 bg-gradient-to-br from-[#003820] via-[#062e1e] to-[#0a1914] p-7 sm:p-9 text-white flex flex-col justify-between relative">
+      <div>
+        <div class="flex items-center gap-3 mb-8">
+          <img src="icons/icon-192.png" alt="Julio Préstamos" class="w-12 h-12 rounded-2xl shadow-lg object-cover ring-2 ring-emerald-400/40" />
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight text-white">JULIO PRÉSTAMOS</h1>
+            <p class="text-xs text-emerald-300 font-medium">Plataforma Web de Gestión</p>
+          </div>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-3">
+          Gestión de Cartera de Préstamos
+        </h2>
+        <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed mb-6">
+          Inicia sesión para gestionar préstamos, cobranzas y clientes.
+        </p>
+
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-200/70">
+        <span>Módulo Web</span>
+        <button type="button" onclick="window.appAlternarTema()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <span class="material-symbols-outlined text-[15px]">contrast</span>
+          <span>Tema</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-surface-container-lowest">
+      <div class="max-w-md w-full mx-auto">
+        <div class="mb-6">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Acceso al Sistema</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-on-surface mt-1">Iniciar Sesión</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Ingresa tu usuario o correo electrónico y tu contraseña.</p>
+        </div>
+
+        <div id="login-error-box" class="hidden mb-4 p-3 rounded-xl bg-red-950/20 border border-red-500/40 text-red-500 text-xs font-medium flex items-start gap-2">
+          <span class="material-symbols-outlined text-[18px] shrink-0">error</span>
+          <span id="login-error-text">Credenciales incorrectas.</span>
+        </div>
+
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label for="login-identifier" class="block text-xs font-bold text-on-surface mb-1.5">Usuario o Correo Electrónico *</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">person</span>
+              <input id="login-identifier" type="text" required autocomplete="username" placeholder="Usuario o correo" class="w-full bg-surface-container border border-outline/50 rounded-xl pl-10 pr-3 py-2.5 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/60 focus:border-primary transition-all" />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-on-surface mb-1.5">Contraseña *</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">lock</span>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full bg-surface-container border border-outline/50 rounded-xl pl-10 pr-10 py-2.5 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/60 focus:border-primary transition-all" />
+              <button id="btn-toggle-login-pass" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-on-surface-variant hover:text-on-surface">
+                <span id="icon-toggle-login-pass" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-on-surface-variant hover:text-on-surface">
+              <input id="login-remember" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary" />
+              <span>Mantener sesión iniciada</span>
+            </label>
+          </div>
+
+          <button id="btn-login-submit" type="submit" class="w-full py-3 bg-primary hover:bg-emerald-500 text-black font-extrabold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">login</span>
+            <span>Entrar al Portal</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-app" class="hidden min-h-screen flex bg-background text-on-background">
+  <div id="sidebar-overlay" onclick="window.appToggleSidebar(false)" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"></div>
+
+  <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface border-r border-outline/30 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200">
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-outline/30 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <img src="icons/icon-192.png" alt="Julio Préstamos" class="w-9 h-9 rounded-xl shadow-md object-cover ring-1 ring-primary/40" />
+          <div>
+            <h1 class="text-sm font-extrabold tracking-tight text-on-surface leading-tight">JULIO PRÉSTAMOS</h1>
+            <span class="text-[10px] text-primary font-semibold block">Portal Web</span>
+          </div>
+        </div>
+        <button type="button" onclick="window.appToggleSidebar(false)" class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <nav class="p-3 space-y-5 flex-1">
+        <div>
+          <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant block mb-1.5">Operaciones</span>
+          <div class="space-y-1">
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="dashboard" data-perm="dashboard.ver">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">dashboard</span>
+                <span>Resumen</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="detalle" data-perm="prestamos.ver">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                <span>Cronograma</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="simulador" data-perm="prestamos.crear">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                <span>Nuevo Préstamo</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="cobro" data-perm="cobros.registrar">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">payments</span>
+                <span>Cobranza</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="clientes" data-perm="clientes.ver">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">group</span>
+                <span>Clientes</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant block mb-1.5">Seguridad y Acceso</span>
+          <div class="space-y-1">
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="usuarios" data-perm="usuarios.gestionar">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                <span>Usuarios</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="roles" data-perm="roles.gestionar">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+                <span>Roles y Permisos</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="auditoria" data-perm="auditoria.ver">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">fact_check</span>
+                <span>Bitácora de Accesos</span>
+              </span>
+              <span class="perm-lock hidden material-symbols-outlined text-[14px] text-on-surface-variant/70">lock</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant block mb-1.5">Mi Cuenta</span>
+          <div class="space-y-1">
+            <button class="nav-btn w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all text-on-surface-variant hover:bg-surface-container" data-view="perfil">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">badge</span>
+                <span>Mi Perfil y Permisos</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-outline/30 bg-surface-container-low space-y-2.5">
+      <div class="flex items-center gap-2.5 px-1">
+        <div id="sidebar-user-initials" class="w-9 h-9 rounded-xl bg-primary/20 text-primary font-bold flex items-center justify-center text-xs ring-1 ring-primary/30 shrink-0">
+          AD
+        </div>
+        <div class="min-w-0 flex-1">
+          <p id="sidebar-user-name" class="text-xs font-bold text-on-surface truncate">Usuario</p>
+          <span id="sidebar-user-role" class="text-[10px] text-primary font-semibold truncate block">Rol</span>
+        </div>
+      </div>
+      <button id="btn-sidebar-logout" type="button" onclick="window.appCerrarSesion()" class="w-full py-2 px-3 rounded-xl bg-red-950/20 hover:bg-red-950/40 border border-red-500/30 text-red-500 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+        <span class="material-symbols-outlined text-[16px]">logout</span>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 h-16 bg-surface/95 backdrop-blur-md border-b border-outline/30 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="window.appToggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-primary block">Julio Préstamos Web</span>
+          <h2 id="header-page-title" class="text-sm sm:text-base font-extrabold text-on-surface truncate">Resumen General</h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-role-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline/40 text-xs">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span id="header-user-name" class="font-bold text-on-surface">Admin</span>
+          <span class="text-on-surface-variant">•</span>
+          <span id="header-user-role" class="text-primary font-semibold">Rol</span>
+        </div>
+
+        <button id="btn-header-theme" type="button" onclick="window.appAlternarTema()" class="w-9 h-9 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Cambiar tema">
+          <span id="icon-header-theme" class="material-symbols-outlined text-[18px]">brightness_auto</span>
+        </button>
+
+        <div class="relative">
+          <button id="btn-header-notificaciones" type="button" class="relative w-9 h-9 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </button>
+          <div id="dropdown-notificaciones" class="hidden absolute top-11 right-0 w-72 sm:w-80 bg-surface-container-lowest border border-outline/40 rounded-2xl shadow-2xl p-3 z-50">
+          </div>
+        </div>
+
+        <button id="btn-header-logout" type="button" onclick="window.appCerrarSesion()" class="px-3 py-2 rounded-xl bg-surface-container hover:bg-red-950/30 border border-outline/40 hover:border-red-500/40 text-xs font-bold text-on-surface hover:text-red-500 flex items-center gap-1.5 transition-colors" title="Cerrar Sesión">
+          <span class="material-symbols-outlined text-[17px]">logout</span>
+          <span class="hidden md:inline">Salir</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <section id="view-dashboard" class="space-y-5">
+        <div class="bg-gradient-to-r from-[#003820] to-[#0d2a1d] border border-primary/30 rounded-2xl p-5 sm:p-6 shadow-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Cartera de Cobros</span>
+              <h2 id="dash-saldo-cobrar" class="text-3xl sm:text-4xl font-extrabold text-white mt-0.5">RD$ 0.00</h2>
+              <p class="text-xs text-emerald-100/80 mt-1">Saldo total pendiente por cobrar a la fecha</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="dash-btn-nuevo-prestamo" type="button" onclick="window.appNavigateToSimulador()" class="px-4 py-2.5 bg-primary hover:bg-emerald-500 text-black font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Nuevo Préstamo
+              </button>
+              <button id="dash-btn-nuevo-cliente" type="button" onclick="window.appAbrirModalNuevaPersona()" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-all border border-white/20">
+                <span class="material-symbols-outlined text-[18px]">person_add</span>
+                Nuevo Cliente
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-on-surface-variant text-xs mb-1.5">
+              <span>Total Cobrado</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">savings</span>
+            </div>
+            <div id="dash-texto-cobrado" class="text-xl font-bold text-on-surface">RD$ 0.00</div>
+            <span class="text-[11px] text-emerald-500 mt-1 block font-medium">Recaudado efectivamente</span>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-on-surface-variant text-xs mb-1.5">
+              <span>Capital Prestado</span>
+              <span class="material-symbols-outlined text-sky-500 text-[20px]">outbox</span>
+            </div>
+            <div id="dash-total-prestado" class="text-xl font-bold text-on-surface">RD$ 0.00</div>
+            <span class="text-[11px] text-on-surface-variant mt-1 block">Monto total colocado</span>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-on-surface-variant text-xs mb-1.5">
+              <span>Interés Proyectado</span>
+              <span class="material-symbols-outlined text-indigo-400 text-[20px]">trending_up</span>
+            </div>
+            <div id="dash-ganancia-interes" class="text-xl font-bold text-on-surface">RD$ 0.00</div>
+            <span class="text-[11px] text-indigo-400 mt-1 block font-medium">Rendimiento total</span>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-on-surface-variant text-xs mb-1.5">
+              <span>Préstamos Activos</span>
+              <span class="material-symbols-outlined text-amber-500 text-[20px]">assignment</span>
+            </div>
+            <div id="dash-total-activos" class="text-xl font-bold text-on-surface">0</div>
+            <span class="text-[11px] text-amber-500 mt-1 block font-medium">Contratos en curso</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-outline/30">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+                <h3 class="text-sm font-bold text-on-surface">Próximos Cobros</h3>
+                <span id="dash-cuotas-conteo" class="text-[11px] bg-surface-container px-2 py-0.5 rounded-full text-on-surface-variant font-semibold">0</span>
+              </div>
+              <button type="button" onclick="window.navigate('detalle')" class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5">
+                Ver cronograma <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+            <div id="dash-cuotas-container" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-outline/30">
+                <span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+                <h3 class="text-sm font-bold text-on-surface">Tu Sesión y Permisos</h3>
+              </div>
+              <div class="p-3 rounded-xl bg-surface-container border border-outline/30 mb-3 space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant">Usuario conectado:</span>
+                  <strong id="dash-auth-username" class="text-on-surface font-mono">--</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant">Rol asignado:</span>
+                  <strong id="dash-auth-rolename" class="text-primary">--</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant">Permisos activos:</span>
+                  <strong id="dash-auth-perm-count" class="text-on-surface">0</strong>
+                </div>
+              </div>
+              <div id="dash-auth-perm-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <button type="button" onclick="window.navigate('perfil')" class="mt-4 w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline/40 text-xs font-bold text-on-surface transition-colors">
+              Gestionar Mi Perfil y Seguridad
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-detalle" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-outline/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Cronograma y Pagos</span>
+            <h2 class="text-lg sm:text-xl font-bold text-on-surface">Detalle del Préstamo</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="detalle-select-loan" class="bg-surface-container border border-outline/40 rounded-xl text-xs px-3 py-2 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary">
+              <option value="">Selecciona un préstamo</option>
+            </select>
+            <button id="detalle-btn-edit-loan" type="button" class="px-3 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold rounded-xl border border-outline/40 flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">edit</span>
+              Editar
+            </button>
+          </div>
+        </div>
+
+        <div id="detalle-empty-state" class="hidden p-8 text-center bg-surface-container rounded-2xl border border-outline/30">
+          <span class="material-symbols-outlined text-on-surface-variant text-[48px] block mb-2 opacity-50">calendar_month</span>
+          <h3 class="text-base font-bold text-on-surface mb-1">Sin Préstamos Activos</h3>
+          <p class="text-xs text-on-surface-variant mb-4">No hay contratos registrados en la cartera.</p>
+          <button id="detalle-empty-btn-crear" type="button" onclick="window.navigate('simulador')" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl shadow-md transition-all inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Crear Nuevo Préstamo
+          </button>
+        </div>
+
+        <div id="detalle-container-main" class="space-y-4">
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-outline/30 mb-4">
+              <div class="flex items-center gap-3">
+                <div id="detalle-borrower-initials" class="w-11 h-11 rounded-xl bg-primary/20 text-primary font-bold flex items-center justify-center text-sm ring-1 ring-primary/30">--</div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 id="detalle-borrower-name" class="font-bold text-base text-on-surface">Sin Préstamo Seleccionado</h3>
+                    <span id="detalle-status-ribbon" class="text-[10px] bg-primary/20 text-primary font-bold px-2 py-0.5 rounded-full">Activo</span>
+                  </div>
+                  <p id="detalle-borrower-doc" class="text-xs text-on-surface-variant font-mono">Cédula: --</p>
+                </div>
+              </div>
+              <button id="detalle-btn-registrar-cobro" type="button" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md transition-all">
+                <span class="material-symbols-outlined text-[18px]">payments</span>
+                Cobrar Cuota
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="bg-surface-container p-3 rounded-xl border border-outline/20">
+                <span class="text-on-surface-variant block mb-1">Monto Original</span>
+                <span id="detalle-monto-original" class="text-base font-bold text-on-surface">RD$ 0.00</span>
+              </div>
+              <div class="bg-surface-container p-3 rounded-xl border border-outline/20">
+                <span class="text-on-surface-variant block mb-1">Tasa de Interés</span>
+                <span id="detalle-tasa" class="text-base font-bold text-emerald-500">0%</span>
+              </div>
+              <div class="bg-surface-container p-3 rounded-xl border border-outline/20">
+                <span class="text-on-surface-variant block mb-1">Cuota por Período</span>
+                <span id="detalle-cuota-fija" class="text-base font-bold text-on-surface">RD$ 0.00</span>
+              </div>
+              <div class="bg-surface-container p-3 rounded-xl border border-outline/20">
+                <span class="text-on-surface-variant block mb-1">Saldo Pendiente</span>
+                <span id="detalle-saldo-pendiente" class="text-base font-bold text-amber-500">RD$ 0.00</span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-outline/20 flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant">
+              <div><span>Frecuencia: </span><strong id="detalle-plazo-frecuencia" class="text-on-surface">--</strong></div>
+              <div><span>Progreso de Pago: </span><strong id="detalle-cuotas-pagadas-txt" class="text-primary font-mono">0 / 0</strong></div>
+              <div><span>Próximo Cobro: </span><strong id="detalle-proximo-vencimiento" class="text-on-surface">--</strong></div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4">
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-outline/30">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[18px]">format_list_numbered</span>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-on-surface">Tabla de Amortización</h4>
+              </div>
+              <span id="detalle-cronograma-conteo" class="text-[11px] text-on-surface-variant font-medium">0 cuotas</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead>
+                  <tr class="border-b border-outline/30 text-on-surface-variant text-[11px] uppercase">
+                    <th class="py-2.5 px-3">#</th>
+                    <th class="py-2.5 px-3">Vencimiento</th>
+                    <th class="py-2.5 px-3">Cuota</th>
+                    <th class="py-2.5 px-3">Capital</th>
+                    <th class="py-2.5 px-3">Interés</th>
+                    <th class="py-2.5 px-3">Estado</th>
+                    <th class="py-2.5 px-3 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="detalle-cronograma-filas" class="divide-y divide-outline/20"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-simulador" class="hidden space-y-4">
+        <div class="pb-2 border-b border-outline/30">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Nuevo Registro</span>
+          <h2 class="text-lg sm:text-xl font-bold text-on-surface">Registrar Préstamo</h2>
+        </div>
+
+        <div id="sim-banner-requiere-cliente" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 text-amber-600 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-amber-500 text-[28px]">person_alert</span>
+            <div>
+              <h4 class="font-bold text-sm text-on-surface">Primero debes registrar al cliente</h4>
+              <p class="text-xs text-on-surface-variant">Para crear un préstamo, la persona debe existir en tu cartera de clientes.</p>
+            </div>
+          </div>
+          <button id="sim-btn-crear-cliente-banner" type="button" onclick="window.appAbrirModalNuevaPersona()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs rounded-xl shadow-md transition-all shrink-0 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            Registrar Cliente Ahora
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-on-surface mb-1.5">Cliente / Prestatario *</label>
+              <div class="flex gap-2">
+                <select id="sim-select-borrower" class="flex-1 bg-surface-container border border-outline/40 rounded-xl text-xs px-3 py-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary">
+                  <option value="">-- Selecciona el cliente --</option>
+                </select>
+                <button id="sim-btn-nuevo-cliente-inline" type="button" onclick="window.appAbrirModalNuevaPersona()" class="px-3 py-2 bg-surface-container hover:bg-surface-container-high border border-outline/40 text-primary text-xs font-bold rounded-xl flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">add</span>
+                  Nuevo
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3 bg-surface-container rounded-xl border border-outline/30">
+              <label class="block text-xs font-bold text-on-surface mb-2">Modalidad del Préstamo</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest border border-outline/40 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+                  <input type="radio" name="sim_tipo_prestamo" value="nuevo" checked class="text-primary focus:ring-0" />
+                  <div class="text-xs">
+                    <strong class="text-on-surface block">Préstamo Nuevo</strong>
+                    <span class="text-[10px] text-on-surface-variant">Inicia hoy desde la cuota 1</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest border border-outline/40 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+                  <input type="radio" name="sim_tipo_prestamo" value="en_curso" class="text-primary focus:ring-0" />
+                  <div class="text-xs">
+                    <strong class="text-on-surface block">Préstamo en Curso</strong>
+                    <span class="text-[10px] text-on-surface-variant">Ya tiene cuotas pagadas</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div id="sim-seccion-en-curso" class="hidden p-3 bg-primary/10 border border-primary/30 rounded-xl space-y-3">
+              <span class="text-[11px] font-bold text-primary block uppercase tracking-wider">Detalles de lo que ya pagó el cliente</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div>
+                  <label class="block text-[11px] text-on-surface-variant mb-1 font-medium">Cuotas Ya Pagadas</label>
+                  <input type="number" id="sim-cuotas-pagadas" min="0" value="0" class="w-full bg-surface-container-lowest border border-outline/40 rounded-lg px-2.5 py-1.5 text-on-surface font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-on-surface-variant mb-1 font-medium">Monto Ya Cobrado (RD$)</label>
+                  <input type="number" id="sim-monto-pagado" min="0" step="100" value="0" class="w-full bg-surface-container-lowest border border-outline/40 rounded-lg px-2.5 py-1.5 text-on-surface font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-on-surface-variant mb-1 font-medium">Fecha Inicio Original</label>
+                  <input type="date" id="sim-fecha-inicio-original" class="w-full bg-surface-container-lowest border border-outline/40 rounded-lg px-2.5 py-1.5 text-on-surface font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-bold text-on-surface">Monto Principal Prestado (RD$) *</label>
+                <div class="flex gap-1">
+                  <button id="sim-btn-add-1000" type="button" class="text-[10px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface border border-outline/40">+1,000</button>
+                  <button id="sim-btn-add-5000" type="button" class="text-[10px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface border border-outline/40">+5,000</button>
+                  <button id="sim-btn-add-10000" type="button" class="text-[10px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface border border-outline/40">+10,000</button>
+                </div>
+              </div>
+              <input type="number" id="sim-amount-input" value="10000" min="500" step="500" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2.5 text-on-surface text-base font-bold focus:outline-none focus:ring-1 focus:ring-primary" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-on-surface mb-1">Tasa de Interés Total (%) *</label>
+                <input type="number" id="sim-rate-input" value="10" min="0" max="100" step="1" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-on-surface mb-1">Primer Cobro *</label>
+                <input type="date" id="sim-first-due-date" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface text-xs font-mono" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-on-surface mb-1.5">Frecuencia de Cobro</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" class="sim-freq-btn py-2 text-xs rounded-xl font-bold bg-surface-container border border-outline/40 text-on-surface-variant" data-freq="Diario">Diario</button>
+                <button type="button" class="sim-freq-btn py-2 text-xs rounded-xl font-bold bg-surface-container border border-outline/40 text-on-surface-variant" data-freq="Semanal">Semanal</button>
+                <button type="button" class="sim-freq-btn py-2 text-xs rounded-xl font-bold bg-primary text-black border border-primary shadow-sm" data-freq="Quincenal">Quincenal</button>
+                <button type="button" class="sim-freq-btn py-2 text-xs rounded-xl font-bold bg-surface-container border border-outline/40 text-on-surface-variant" data-freq="Mensual">Mensual</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label class="font-bold text-on-surface">Cantidad de Cuotas</label>
+                <span id="sim-term-display" class="font-bold text-primary">6 cuotas</span>
+              </div>
+              <input type="range" id="sim-term-slider" min="1" max="60" value="6" class="w-full accent-primary" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-on-surface mb-1">Notas / Observaciones (Opcional)</label>
+              <input type="text" id="sim-notes-input" placeholder="Ej. Prestado para negocio, cobra en su casa" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-xs text-on-surface" />
+            </div>
+
+            <button id="sim-btn-create-loan" type="button" class="w-full py-3 bg-primary hover:bg-emerald-500 text-black font-extrabold text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span>
+              Guardar y Crear Préstamo
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-primary uppercase tracking-wider block mb-2">Vista Previa del Cobro</span>
+              <div class="bg-surface-container p-4 rounded-xl border border-outline/30 text-center mb-4">
+                <span class="text-xs text-on-surface-variant block mb-1">Monto por Cuota</span>
+                <div id="sim-installment-display" class="text-2xl font-extrabold text-primary">RD$ 0.00</div>
+                <span id="sim-installment-frequency-suffix" class="text-[11px] text-on-surface-variant">cada quincena</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="flex justify-between py-1.5 border-b border-outline/20">
+                  <span class="text-on-surface-variant">Capital Inicial:</span>
+                  <strong id="sim-summary-principal" class="text-on-surface">RD$ 0.00</strong>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-outline/20">
+                  <span class="text-on-surface-variant">Ganancia de Interés:</span>
+                  <strong id="sim-summary-profit" class="text-emerald-500">RD$ 0.00</strong>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-outline/20">
+                  <span class="text-on-surface-variant">Total a Pagar Pactado:</span>
+                  <strong id="sim-summary-total" class="text-on-surface">RD$ 0.00</strong>
+                </div>
+                <div id="sim-box-pendiente-preview" class="hidden flex justify-between py-1.5 border-b border-outline/20 text-amber-500">
+                  <span>Saldo Restante por Cobrar:</span>
+                  <strong id="sim-summary-pendiente">RD$ 0.00</strong>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-outline/20">
+                  <span class="text-on-surface-variant">Primer Vencimiento:</span>
+                  <span id="sim-summary-first-due" class="text-on-surface font-mono">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-outline/20 text-[11px] text-on-surface-variant text-center">
+              Todos los registros quedan guardados de forma segura en la sesión web local.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-cobro" class="hidden space-y-4">
+        <div class="pb-2 border-b border-outline/30">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Registro de Cobranza</span>
+          <h2 class="text-lg sm:text-xl font-bold text-on-surface">Recibir Pago de Cuota</h2>
+        </div>
+
+        <div id="cobro-empty-state" class="hidden max-w-2xl mx-auto p-8 text-center bg-surface-container rounded-2xl border border-outline/30">
+          <span class="material-symbols-outlined text-on-surface-variant text-[44px] block mb-2 opacity-50">payments</span>
+          <h3 class="text-base font-bold text-on-surface mb-1">No hay préstamos pendientes de cobro</h3>
+          <p class="text-xs text-on-surface-variant mb-4">Registra primero un préstamo vigente para poder recibir pagos de cuotas.</p>
+          <button id="cobro-empty-btn-crear" type="button" onclick="window.navigate('simulador')" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl shadow-md transition-all inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Registrar Préstamo
+          </button>
+        </div>
+
+        <div id="cobro-form-card" class="max-w-2xl mx-auto bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 sm:p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-on-surface mb-1.5">Seleccionar Préstamo y Cliente *</label>
+            <select id="cobro-select-loan" class="w-full bg-surface-container border border-outline/40 rounded-xl text-xs px-3 py-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary">
+              <option value="">-- Selecciona el préstamo a cobrar --</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs bg-surface-container p-3.5 rounded-xl border border-outline/30">
+            <div>
+              <span class="text-on-surface-variant block mb-0.5">Cuota a Cobrar</span>
+              <strong id="cobro-cuota-progreso" class="text-on-surface font-mono text-sm">--</strong>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block mb-0.5">Valor de la Cuota</span>
+              <strong id="cobro-valor-cuota-strip" class="text-primary font-mono text-sm">RD$ 0.00</strong>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block mb-0.5">Vencimiento</span>
+              <span id="cobro-venc-strip" class="text-on-surface font-mono">--</span>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block mb-0.5">Saldo Pendiente</span>
+              <span id="cobro-deuda-pre-strip" class="text-amber-500 font-mono font-bold">RD$ 0.00</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-on-surface mb-1.5">Vía / Método de Pago *</label>
+            <div id="cobro-methods-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-on-surface">Monto Recibido (RD$) *</label>
+              <div class="flex gap-1.5">
+                <button id="cobro-btn-pago-total" type="button" class="text-[10px] bg-primary/20 text-primary border border-primary/40 px-2 py-0.5 rounded font-bold">Pago Total</button>
+                <button id="cobro-btn-abono-parcial" type="button" class="text-[10px] bg-surface-container text-on-surface-variant border border-outline/40 px-2 py-0.5 rounded font-medium">Abono</button>
+              </div>
+            </div>
+            <input type="number" id="cobro-received-amount" min="1" step="50" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2.5 text-on-surface font-bold text-base focus:outline-none focus:ring-1 focus:ring-primary" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block text-on-surface-variant mb-1 font-medium">Fecha del Cobro</label>
+              <input type="date" id="cobro-payment-date" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-mono" />
+            </div>
+            <div>
+              <label class="block text-on-surface-variant mb-1 font-medium">Hora</label>
+              <input type="time" id="cobro-payment-time" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-mono" />
+            </div>
+          </div>
+
+          <div id="cobro-comprobante-foto-section">
+            <label class="block text-xs font-bold text-on-surface mb-1.5">Foto de Comprobante / Voucher (Para transferencias)</label>
+            <input type="file" id="input-comprobante-file" accept="image/*" class="hidden" onchange="window.setComprobanteFoto(this.files[0])" />
+            <div id="dropzone-comprobante" onclick="document.getElementById('input-comprobante-file').click()" class="border-2 border-dashed border-outline/40 hover:border-primary/60 rounded-xl p-3 text-center cursor-pointer transition-all bg-surface-container/50">
+              <span class="material-symbols-outlined text-primary text-[24px] block mb-1">add_a_photo</span>
+              <span class="text-xs text-on-surface font-medium block">Sube una imagen del comprobante</span>
+              <span class="text-[10px] text-on-surface-variant">Se comprime y guarda junto al recibo</span>
+            </div>
+            <div id="preview-comprobante-container" class="hidden mt-2 p-2 bg-surface-container rounded-xl flex items-center justify-between border border-outline/30">
+              <div class="flex items-center gap-2.5">
+                <img id="img-comprobante-thumb" src="" alt="Voucher" class="w-10 h-10 object-cover rounded-lg border border-primary/40" />
+                <div>
+                  <span id="label-comprobante-filename" class="text-xs font-bold text-on-surface block">comprobante.jpg</span>
+                  <span class="text-[10px] text-primary">Listo para guardar</span>
+                </div>
+              </div>
+              <button type="button" onclick="window.appQuitarFotoComprobante()" class="p-1 text-on-surface-variant hover:text-red-500">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-on-surface mb-1">Referencia / Nota del Pago</label>
+            <input type="text" id="cobro-payment-reference" placeholder="Ej. Cobro directo, Transf. Banreservas #9928" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-xs text-on-surface" />
+          </div>
+
+          <button id="cobro-btn-submit" type="button" onclick="window.processCobroPayment()" class="w-full py-3 bg-primary hover:bg-emerald-500 text-black font-extrabold text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">task_alt</span>
+            Confirmar y Registrar Pago
+          </button>
+        </div>
+      </section>
+
+      <section id="view-clientes" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-outline/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Administración de Cartera</span>
+            <h2 class="text-lg sm:text-xl font-bold text-on-surface">Clientes y Métodos de Cobro</h2>
+          </div>
+          <div id="clientes-acciones-header" class="flex items-center gap-2">
+            <button id="clientes-btn-nueva-persona" type="button" onclick="window.appAbrirModalNuevaPersona()" class="px-3.5 py-2 bg-primary hover:bg-emerald-500 text-black text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-md">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              Nuevo Cliente
+            </button>
+            <button id="clientes-btn-nuevo-metodo" type="button" onclick="window.appAbrirModalNuevoMetodo()" class="px-3 py-2 bg-surface-container hover:bg-surface-container-high border border-outline/40 text-on-surface text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">add_card</span>
+              Método de Pago
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 border-b border-outline/30 pb-2">
+          <button id="tab-btn-personas" type="button" onclick="window.switchClientesTab('personas')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-primary bg-primary/10 transition-colors">Prestatarios</button>
+          <button id="tab-btn-metodos" type="button" onclick="window.switchClientesTab('metodos')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors">Métodos de Cobro</button>
+          <div id="clientes-acciones-respaldo" class="ml-auto flex items-center gap-1.5">
+            <button type="button" onclick="window.appExportarBackupJSON()" class="px-2.5 py-1.5 bg-surface-container hover:bg-surface-container-high border border-outline/40 rounded-lg text-[11px] text-on-surface font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">download</span> Copia Respaldo
+            </button>
+            <input type="file" id="input-import-json" accept=".json" class="hidden" onchange="window.appImportarBackupJSON(this)" />
+            <button type="button" onclick="document.getElementById('input-import-json').click()" class="px-2.5 py-1.5 bg-surface-container hover:bg-surface-container-high border border-outline/40 rounded-lg text-[11px] text-on-surface font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">upload</span> Restaurar
+            </button>
+            <button type="button" onclick="window.appFormatearApp()" class="px-2.5 py-1.5 bg-red-950/20 hover:bg-red-950/40 border border-red-500/40 rounded-lg text-[11px] text-red-500 font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">delete_sweep</span> Limpiar a Cero
+            </button>
+          </div>
+        </div>
+
+        <div id="sec-clientes-personas">
+          <div id="clientes-personas-lista" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div id="sec-clientes-metodos" class="hidden">
+          <div id="clientes-metodos-lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <section id="view-usuarios" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-outline/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Administración de Seguridad</span>
+            <h2 class="text-lg sm:text-xl font-bold text-on-surface">Gestión de Usuarios</h2>
+          </div>
+          <button id="btn-abrir-modal-usuario" type="button" onclick="window.appAbrirModalUsuario()" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md transition-all">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            Nuevo Usuario
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-xl p-3.5">
+            <span class="text-[11px] text-on-surface-variant block">Total Usuarios</span>
+            <strong id="usr-stat-total" class="text-xl font-extrabold text-on-surface">0</strong>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-xl p-3.5">
+            <span class="text-[11px] text-on-surface-variant block">Cuentas Activas</span>
+            <strong id="usr-stat-activos" class="text-xl font-extrabold text-primary">0</strong>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-xl p-3.5">
+            <span class="text-[11px] text-on-surface-variant block">Suspendidos</span>
+            <strong id="usr-stat-inactivos" class="text-xl font-extrabold text-red-500">0</strong>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline/30 rounded-xl p-3.5">
+            <span class="text-[11px] text-on-surface-variant block">Administradores</span>
+            <strong id="usr-stat-admins" class="text-xl font-extrabold text-sky-500">0</strong>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="usr-search-input" type="text" placeholder="Buscar por nombre, usuario o correo..." class="w-full bg-surface-container border border-outline/40 rounded-xl pl-9 pr-3 py-2 text-xs text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" />
+            </div>
+            <select id="usr-filter-role" class="bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-xs text-on-surface">
+              <option value="">Todos los roles</option>
+            </select>
+            <select id="usr-filter-status" class="bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-xs text-on-surface">
+              <option value="">Todos los estados</option>
+              <option value="activo">Activos</option>
+              <option value="inactivo">Inactivos</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-outline/30 text-on-surface-variant text-[11px] uppercase">
+                  <th class="py-2.5 px-3">Usuario</th>
+                  <th class="py-2.5 px-3">Correo Electrónico</th>
+                  <th class="py-2.5 px-3">Rol</th>
+                  <th class="py-2.5 px-3">Estado</th>
+                  <th class="py-2.5 px-3">Último Acceso</th>
+                  <th class="py-2.5 px-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="usuarios-tabla-filas" class="divide-y divide-outline/20"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-roles" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-outline/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Control de Acceso (RBAC)</span>
+            <h2 class="text-lg sm:text-xl font-bold text-on-surface">Gestión de Roles y Permisos</h2>
+          </div>
+          <button type="button" onclick="window.appAbrirModalRol()" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md transition-all">
+            <span class="material-symbols-outlined text-[18px]">add_moderator</span>
+            Crear Nuevo Rol
+          </button>
+        </div>
+
+        <div id="roles-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="view-auditoria" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-outline/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Monitoreo y Cumplimiento</span>
+            <h2 class="text-lg sm:text-xl font-bold text-on-surface">Bitácora de Seguridad y Accesos</h2>
+          </div>
+          <select id="auditoria-filter-status" class="bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-xs text-on-surface">
+            <option value="">Todos los eventos</option>
+            <option value="ok">Autorizados / Exitosos</option>
+            <option value="error">Fallidos / Bloqueados (403)</option>
+          </select>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-outline/30 text-on-surface-variant text-[11px] uppercase">
+                  <th class="py-2.5 px-3">Fecha y Hora</th>
+                  <th class="py-2.5 px-3">Usuario</th>
+                  <th class="py-2.5 px-3">Evento</th>
+                  <th class="py-2.5 px-3">Estado</th>
+                  <th class="py-2.5 px-3">Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="auditoria-tabla-filas" class="divide-y divide-outline/20"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-perfil" class="hidden space-y-5">
+        <div class="pb-2 border-b border-outline/30">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Cuenta Autenticada</span>
+          <h2 class="text-lg sm:text-xl font-bold text-on-surface">Mi Perfil y Matriz de Permisos</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center gap-3.5 pb-4 border-b border-outline/30">
+                <div id="perfil-initials" class="w-14 h-14 rounded-2xl bg-primary/20 text-primary font-extrabold flex items-center justify-center text-lg ring-1 ring-primary/40">
+                  AD
+                </div>
+                <div>
+                  <h3 id="perfil-fullname" class="text-base font-bold text-on-surface">--</h3>
+                  <p id="perfil-email" class="text-xs text-on-surface-variant font-mono">--</p>
+                  <span id="perfil-rolename" class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">--</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant">Usuario de acceso:</span>
+                  <strong id="perfil-username" class="font-mono text-on-surface">--</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant">Inicio de sesión actual:</span>
+                  <span id="perfil-login-time" class="text-on-surface font-mono">--</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant">Tipo de persistencia:</span>
+                  <span id="perfil-session-mode" class="text-on-surface">--</span>
+                </div>
+              </div>
+
+              <button type="button" onclick="window.appCerrarSesion()" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md transition-colors">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                Cerrar Sesión Ahora
+              </button>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline/30 rounded-2xl p-5">
+              <h4 class="text-sm font-bold text-on-surface mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[18px]">key</span>
+                Cambiar Mi Contraseña
+              </h4>
+              <form id="form-cambiar-mi-clave" class="space-y-3 text-xs">
+                <div>
+                  <label class="block text-on-surface-variant mb-1 font-medium">Contraseña Actual *</label>
+                  <input id="perfil-pass-actual" type="password" required class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+                </div>
+                <div>
+                  <label class="block text-on-surface-variant mb-1 font-medium">Nueva Contraseña (mín. 6 caracteres) *</label>
+                  <input id="perfil-pass-nueva" type="password" required minlength="6" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl transition-colors">
+                  Actualizar Contraseña
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline/30 rounded-2xl p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-outline/30 mb-3">
+              <div>
+                <h4 class="text-sm font-bold text-on-surface">Permisos Asignados a Tu Rol</h4>
+                <p id="perfil-role-desc" class="text-xs text-on-surface-variant mt-0.5">--</p>
+              </div>
+              <span id="perfil-perm-summary" class="text-xs font-bold text-primary">--</span>
+            </div>
+            <div id="perfil-permisos-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-acceso-denegado" class="hidden py-10">
+        <div class="max-w-md mx-auto bg-surface-container-lowest border border-red-500/40 rounded-3xl p-6 text-center shadow-2xl space-y-4">
+          <div class="w-16 h-16 rounded-2xl bg-red-950/30 border border-red-500/40 text-red-500 mx-auto flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px]">gpp_bad</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-red-500">Error 403 • Control de Acceso</span>
+            <h3 class="text-xl font-extrabold text-on-surface mt-1">Acceso Denegado</h3>
+            <p id="acceso-denegado-msg" class="text-xs text-on-surface-variant mt-2 leading-relaxed">
+              Tu rol actual no tiene permisos suficientes para acceder a este módulo.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container border border-outline/30 text-xs text-left space-y-1">
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">Tu rol actual:</span>
+              <strong id="acceso-denegado-rol" class="text-on-surface">--</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">Permiso requerido:</span>
+              <strong id="acceso-denegado-perm" class="text-red-500 font-mono">--</strong>
+            </div>
+          </div>
+          <button type="button" onclick="window.appVolverInicioPermitido()" class="w-full py-2.5 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl shadow-md">
+            Volver a Mi Panel Autorizado
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="modal-usuario" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-md w-full rounded-2xl p-5 border border-outline/40 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 border-b border-outline/30 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[22px]">manage_accounts</span>
+        <h3 id="modal-usuario-titulo" class="font-bold text-sm text-on-surface">Crear Nuevo Usuario</h3>
+      </div>
+      <button type="button" onclick="window.closeModalUsuario()" class="p-1 text-on-surface-variant hover:text-on-surface rounded-lg">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <form id="form-usuario" class="space-y-3 text-xs">
+      <input type="hidden" id="usr-form-id" value="" />
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Nombre Completo *</label>
+        <input id="usr-form-fullname" type="text" required placeholder="Ej. Carlos Méndez" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-medium" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Usuario *</label>
+          <input id="usr-form-username" type="text" required placeholder="ej. cmendez" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-mono" />
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Estado *</label>
+          <select id="usr-form-status" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo (Suspendido)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Correo Electrónico *</label>
+        <input id="usr-form-email" type="email" required placeholder="usuario@julioprestamos.do" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Rol Asignado *</label>
+        <select id="usr-form-role" required class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold"></select>
+      </div>
+      <div>
+        <label id="usr-form-pass-label" class="block text-on-surface-variant mb-1 font-medium">Contraseña *</label>
+        <input id="usr-form-password" type="password" placeholder="Mínimo 6 caracteres" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="window.closeModalUsuario()" class="px-3.5 py-2 bg-surface-container rounded-xl text-on-surface font-medium">Cancelar</button>
+        <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold rounded-xl shadow-md">Guardar Usuario</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-rol" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-xl w-full rounded-2xl p-5 border border-outline/40 shadow-2xl max-h-[90vh] flex flex-col">
+    <div class="flex items-center justify-between pb-3 border-b border-outline/30 mb-4 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[22px]">admin_panel_settings</span>
+        <h3 id="modal-rol-titulo" class="font-bold text-sm text-on-surface">Configurar Rol y Permisos</h3>
+      </div>
+      <button type="button" onclick="window.closeModalRol()" class="p-1 text-on-surface-variant hover:text-on-surface rounded-lg">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <form id="form-rol" class="space-y-4 text-xs overflow-y-auto flex-1 pr-1">
+      <input type="hidden" id="rol-form-id" value="" />
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="sm:col-span-2">
+          <label class="block text-on-surface-variant mb-1 font-medium">Nombre del Rol *</label>
+          <input id="rol-form-name" type="text" required placeholder="Ej. Supervisor de Cobros" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold" />
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Color Distintivo</label>
+          <select id="rol-form-color" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface">
+            <option value="emerald">Esmeralda</option>
+            <option value="sky">Azul Cielo</option>
+            <option value="amber">Ámbar</option>
+            <option value="indigo">Índigo</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Descripción</label>
+        <input id="rol-form-desc" type="text" placeholder="Describe las responsabilidades de este rol" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-bold text-on-surface">Matriz de Permisos Autorizados</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.appMarcarTodosPermisos(true)" class="text-[11px] text-primary font-bold hover:underline">Marcar todos</button>
+            <button type="button" onclick="window.appMarcarTodosPermisos(false)" class="text-[11px] text-on-surface-variant hover:underline">Limpiar</button>
+          </div>
+        </div>
+        <div id="rol-form-permissions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <div class="pt-3 border-t border-outline/30 flex justify-end gap-2">
+        <button type="button" onclick="window.closeModalRol()" class="px-3.5 py-2 bg-surface-container rounded-xl text-on-surface font-medium">Cancelar</button>
+        <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold rounded-xl shadow-md">Guardar Rol</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="cobro-toast-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-sm w-full rounded-2xl p-5 border border-outline/40 shadow-2xl text-center">
+    <div class="w-12 h-12 bg-primary/20 text-primary rounded-full mx-auto flex items-center justify-center mb-3 ring-1 ring-primary/40">
+      <span class="material-symbols-outlined text-[28px]">check_circle</span>
+    </div>
+    <h3 class="text-base font-bold text-on-surface mb-1">¡Cobro Registrado!</h3>
+    <p class="text-xs text-on-surface-variant mb-3">
+      Se cobró la cuota #<span id="toast-modal-cuota-num">--</span> por <strong id="toast-modal-amount" class="text-primary font-bold">RD$ 0.00</strong> a <strong id="toast-modal-borrower" class="text-on-surface">--</strong>.
+    </p>
+    <div class="bg-surface-container rounded-xl p-3 mb-3 text-xs space-y-1.5 text-left border border-outline/30">
+      <div class="flex justify-between">
+        <span class="text-on-surface-variant">Recibo:</span>
+        <span id="toast-modal-ref" class="font-mono font-bold text-on-surface">REC-0000</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-on-surface-variant">Saldo Restante:</span>
+        <span id="toast-modal-balance" class="font-bold text-amber-500">RD$ 0.00</span>
+      </div>
+    </div>
+    <div id="toast-modal-foto-box" class="hidden mb-3 p-2 bg-surface-container rounded-xl flex items-center justify-between text-left border border-outline/30">
+      <div class="flex items-center gap-2">
+        <img id="toast-modal-foto-img" src="" alt="Voucher" class="w-9 h-9 object-cover rounded-lg border border-primary/40" />
+        <div>
+          <span class="text-[10px] font-bold text-primary uppercase block">Comprobante Respaldado</span>
+          <span class="text-[11px] text-on-surface">Guardado en el recibo</span>
+        </div>
+      </div>
+      <button type="button" onclick="window.appVerFotoToastModal()" class="px-2 py-1 bg-surface-container-high text-on-surface text-xs font-bold rounded-lg">Ver</button>
+    </div>
+    <div class="space-y-2">
+      <button type="button" onclick="window.appImprimirReciboActual()" class="w-full h-10 bg-primary hover:bg-emerald-500 text-black text-xs rounded-xl font-bold flex items-center justify-center gap-1.5 shadow-md">
+        <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+        <span>Imprimir / Ver Comprobante</span>
+      </button>
+      <button type="button" onclick="window.appCompartirWhatsAppActual()" class="w-full h-10 bg-[#25D366] hover:bg-[#20ba59] text-black text-xs rounded-xl font-extrabold flex items-center justify-center gap-1.5 shadow-md">
+        <span class="material-symbols-outlined text-[18px]">chat</span>
+        <span>Compartir por WhatsApp</span>
+      </button>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="window.closeCobroToastModal('detalle')" class="h-9 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs rounded-xl font-semibold border border-outline/30">Cronograma</button>
+        <button type="button" onclick="window.closeCobroToastModal('resumen')" class="h-9 bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-xs rounded-xl font-semibold border border-outline/30">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-recibo-pago" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-surface-container-lowest max-w-sm w-full rounded-2xl border border-outline/40 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="p-3 bg-surface-container border-b border-outline/30 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+        <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider">Comprobante de Pago</h3>
+      </div>
+      <button type="button" onclick="window.closeModalReciboPago()" class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+    </div>
+    <div id="modal-recibo-contenido" class="p-4 overflow-y-auto flex-1 bg-background"></div>
+    <div class="p-3 bg-surface-container border-t border-outline/30 flex gap-2">
+      <button type="button" onclick="window.appEjecutarImpresionRecibo()" class="flex-1 py-2 bg-primary hover:bg-emerald-500 text-black font-bold text-xs rounded-xl flex items-center justify-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">print</span> Imprimir
+      </button>
+      <button type="button" onclick="window.appEjecutarWhatsAppRecibo()" class="flex-1 py-2 bg-[#25D366] hover:bg-[#20ba59] text-black font-extrabold text-xs rounded-xl flex items-center justify-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">chat</span> WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-editar-prestamo" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-md w-full rounded-2xl p-5 border border-outline/40 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 border-b border-outline/30 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[22px]">edit_note</span>
+        <h3 class="font-bold text-sm text-on-surface">Modificar Préstamo en Tiempo Real</h3>
+      </div>
+      <button type="button" onclick="window.closeModalEditarPrestamo()" class="p-1 text-on-surface-variant hover:text-on-surface rounded-lg">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <form id="form-editar-prestamo" onsubmit="window.appGuardarEdicionPrestamo(event)" class="space-y-3 text-xs">
+      <input type="hidden" id="edit-loan-id" value="" />
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Cliente</label>
+        <input type="text" id="edit-loan-borrower" disabled class="w-full bg-surface-container border border-outline/30 rounded-xl px-3 py-2 text-on-surface font-bold opacity-80" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Monto Prestado (RD$)</label>
+          <input type="number" id="edit-loan-principal" min="500" step="100" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold" />
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Tasa Interés Total (%)</label>
+          <input type="number" id="edit-loan-rate" min="0" max="100" step="1" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Frecuencia</label>
+          <select id="edit-loan-freq" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface">
+            <option value="Diario">Diario</option>
+            <option value="Semanal">Semanal</option>
+            <option value="Quincenal">Quincenal</option>
+            <option value="Mensual">Mensual</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Total de Cuotas</label>
+          <input type="number" id="edit-loan-terms" min="1" max="60" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Estado del Préstamo</label>
+        <select id="edit-loan-status" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-bold">
+          <option value="vigente">Vigente (Cobro activo)</option>
+          <option value="liquidado">Liquidado (Pagado totalmente)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Notas / Observaciones</label>
+        <input type="text" id="edit-loan-notes" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="window.appEliminarPrestamoActual()" class="px-3 py-2 text-red-500 hover:bg-red-950/20 border border-red-500/40 rounded-xl text-xs font-semibold flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">delete</span> Eliminar
+        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="window.closeModalEditarPrestamo()" class="px-3 py-2 bg-surface-container hover:bg-surface-container-high rounded-xl text-on-surface font-medium">Cancelar</button>
+          <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black rounded-xl font-bold shadow-md">Guardar Cambios</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-nueva-persona" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-md w-full rounded-2xl p-5 border border-outline/40 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 border-b border-outline/30 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[22px]">person_add</span>
+        <h3 id="modal-persona-titulo" class="font-bold text-sm text-on-surface">Registrar Nueva Persona / Cliente</h3>
+      </div>
+      <button type="button" onclick="window.closeModalNuevaPersona()" class="p-1 text-on-surface-variant hover:text-on-surface rounded-lg">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <form id="form-nueva-persona" class="space-y-3 text-xs">
+      <input type="hidden" id="input-persona-id" value="" />
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Nombre Completo *</label>
+        <input type="text" id="input-nueva-persona-nombre" required placeholder="Ej. Juan Pérez" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-medium" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Cédula</label>
+          <input type="text" id="input-nueva-persona-cedula" placeholder="402-0000000-0" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-mono" />
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-medium">Teléfono / WhatsApp *</label>
+          <input type="tel" id="input-nueva-persona-telefono" required placeholder="809-555-0000" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-mono" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Dirección / Sector</label>
+        <input type="text" id="input-nueva-persona-direccion" placeholder="Ej. Los Mina, Calle 4ta #12" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Ocupación / Negocio</label>
+        <input type="text" id="input-nueva-persona-ocupacion" placeholder="Ej. Colmado, Mecánico, Empleado" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="window.closeModalNuevaPersona()" class="px-3.5 py-2 bg-surface-container hover:bg-surface-container-high rounded-xl text-on-surface font-medium">Cancelar</button>
+        <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black rounded-xl font-bold shadow-md">Guardar Cliente</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-nuevo-metodo" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-sm w-full rounded-2xl p-5 border border-outline/40 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 border-b border-outline/30 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[20px]">add_card</span>
+        <h3 class="font-bold text-sm text-on-surface">Nuevo Método de Cobro</h3>
+      </div>
+      <button type="button" onclick="window.closeModalNuevoMetodo()" class="p-1 text-on-surface-variant hover:text-on-surface rounded-lg">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+    <form id="form-nuevo-metodo" class="space-y-3 text-xs">
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Tipo</label>
+        <select id="select-metodo-tipo" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface">
+          <option value="efectivo">Efectivo (Cobro directo)</option>
+          <option value="transferencia">Transferencia Bancaria</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Nombre / Banco</label>
+        <input type="text" id="input-metodo-nombre" required placeholder="Ej. Efectivo Ruta 2, Banco BHD" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface font-medium" />
+      </div>
+      <div>
+        <label class="block text-on-surface-variant mb-1 font-medium">Detalles / Cuenta</label>
+        <input type="text" id="input-metodo-detalles" placeholder="Ej. Cta Ahorros No. 123456" class="w-full bg-surface-container border border-outline/40 rounded-xl px-3 py-2 text-on-surface" />
+      </div>
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="window.closeModalNuevoMetodo()" class="px-3 py-2 bg-surface-container rounded-xl text-on-surface font-medium">Cancelar</button>
+        <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-500 text-black font-bold rounded-xl shadow-md">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-visor-foto" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col justify-between p-3 sm:p-5">
+  <div class="flex items-center justify-between pb-2 border-b border-outline/30">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-[20px]">receipt</span>
+      <div>
+        <h4 id="visor-foto-titulo" class="text-xs font-bold text-white">Comprobante de Transferencia</h4>
+        <span id="visor-foto-meta" class="text-[10px] text-slate-300">Voucher respaldado</span>
+      </div>
+    </div>
+    <button type="button" onclick="window.closeModalVisorFoto()" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-white">
+      <span class="material-symbols-outlined text-[18px]">close</span>
+    </button>
+  </div>
+  <div class="flex-1 overflow-auto flex items-center justify-center p-2">
+    <img id="visor-foto-img" src="" alt="Comprobante" class="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl" />
+  </div>
+  <div class="pt-2 border-t border-outline/30 flex items-center justify-end gap-2">
+    <a id="visor-foto-descargar" href="#" download="comprobante.jpg" class="px-3 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center gap-1 border border-slate-700">
+      <span class="material-symbols-outlined text-[16px]">download</span> Descargar
+    </a>
+    <button type="button" onclick="window.closeModalVisorFoto()" class="px-4 py-1.5 bg-primary text-black text-xs font-bold rounded-xl">Cerrar</button>
+  </div>
+</div>
+
+<div id="modal-formatear-confirmacion" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest max-w-sm w-full rounded-2xl p-5 border border-red-500/40 shadow-2xl text-center">
+    <div class="w-12 h-12 rounded-full bg-red-950/30 border border-red-500/40 text-red-500 mx-auto flex items-center justify-center mb-3">
+      <span class="material-symbols-outlined text-[28px]">warning</span>
+    </div>
+    <h3 class="text-base font-bold text-on-surface mb-1">¿Formatear Cartera a Cero?</h3>
+    <p class="text-xs text-on-surface-variant mb-4">
+      Se eliminarán los clientes, préstamos y cobros. Los usuarios, roles y permisos se mantendrán intactos.
+    </p>
+    <div class="space-y-2">
+      <button type="button" onclick="window.appConfirmarFormateo()" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-xl shadow-md">Sí, Formatear Cartera</button>
+      <button type="button" onclick="window.closeModalFormatear()" class="w-full py-2 bg-surface-container text-on-surface font-medium text-xs rounded-xl">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-notificacion" class="fixed bottom-5 right-5 max-w-sm bg-surface-container-high border border-outline/50 text-on-surface text-xs px-4 py-3 rounded-xl shadow-2xl z-50 hidden flex items-center gap-2.5">
+  <span class="material-symbols-outlined text-primary text-[20px]">info</span>
+  <span id="toast-notificacion-texto" class="flex-1 font-medium"></span>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/api-sync.js"></script>
+</body>
+</html>
